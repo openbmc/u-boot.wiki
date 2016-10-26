@@ -6,7 +6,14 @@ Welcome to the u-boot wiki!
 
 * Aspeed architecture framework for the G4/G5
  * cleaning up config options. see [commit](https://github.com/legoater/u-boot/commit/b41d8b9fa79eeecd1569811b513621a310aaaf27) which did the merge with the initial patch.
- * add CONFIG_OF_CONTROL and CONFIG_OF_LIBFDT
+ * rewrite a minimal lowlevel_init in C
+    * use static values for DRAM init.
+    * keep spi calibration ans simple inits
+
+* Image type/device tree
+ * add CONFIG_OF_CONTROL and CONFIG_OF_LIBFDT ?
+ * use FIT images
+ * fix ramdisk loading
 
 * Hacks to remove
  * loading ramdisk to RAM [hack](https://github.com/legoater/u-boot/commit/4376f4f7b9d0b7176810a0da59fdd3e064a8b713). It seems to be a U-Boot issue when dealing with ramdisk. Adding a device tree would help. 
@@ -14,7 +21,7 @@ Welcome to the u-boot wiki!
  * mmu disablement [hack](https://github.com/legoater/u-boot/commit/c17a8847ca6c1fa8b00c16bd78a70a61cc1f0569) for the ARM1176 
 
 * Drivers 
- * fdt support, required for drivers
+ * fdt support is required for new drivers
  * spi-nor driver, must have for environment. see [SPI-NOR/MTD addition](http://lists.denx.de/pipermail/u-boot/2016-October/269101.html).
  * [ftgmac100](https://github.com/legoater/u-boot/commit/8385e09b2ac47ad71c39264ed71886f99b226d86) driver
  * I2C driver (Maxim)
