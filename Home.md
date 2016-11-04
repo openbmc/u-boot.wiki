@@ -6,9 +6,16 @@ Welcome to the u-boot wiki!
 
 * Aspeed architecture framework for the G4/G5
  * cleaning up config options. see [commit](https://github.com/legoater/u-boot/commit/b41d8b9fa79eeecd1569811b513621a310aaaf27) which did the merge with the initial patch.
- * rewrite a minimal lowlevel_init in C
-    * use static values for DRAM init.
-    * keep spi calibration ans simple inits
+ * rewrite a minimal lowlevel_init : 
+    * LPC patching for ast2300 (we can kill that)
+    * uart init (if SDRAM calibration is done. we can keep or move to a C file)
+    * SDRAM calibration (we could use static calibration values instead)
+    * SDRAM size calculation (may be we can move that in a C part)
+    * video clock setting (one reg setting)
+    * JTAG master (one reg setting) 
+    * RMII/RGMII clock setting (one reg setting) 
+    * GPIO massive reset (not sure if this is useful, should ask Andrew)
+    * SPI Calibration (done in C, can be moved elsewhere)
 
 * Image type/device tree
  * add CONFIG_OF_CONTROL and CONFIG_OF_LIBFDT ?
